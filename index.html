@@ -1,468 +1,184 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>МОНОЛИТ | Официальный портал RMRP</title>
-    <style>
-        :root {
-            --bg-main: #0b0b0e;
-            --bg-card: #141418;
-            --bg-hover: #1c1c22;
-            --border: #272730;
-            --text-main: #f4f4f6;
-            --text-muted: #9898a6;
-            --accent: #ffffff;
-            --green: #22c55e;
-            --red: #ef4444;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-        body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.5; display: flex; flex-direction: column; min-height: 100vh; }
-        a { color: inherit; text-decoration: none; cursor: pointer; }
-
-        /* Шапка */
-        header {
-            background: rgba(11, 11, 14, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border);
-            position: sticky; top: 0; z-index: 100;
-            padding: 14px 5%;
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-        }
-        .logo { font-size: 22px; font-weight: 800; letter-spacing: 2px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
-        .logo span { background: #fff; color: #000; padding: 2px 8px; border-radius: 4px; font-size: 13px; }
-        
-        nav { display: flex; gap: 6px; flex-wrap: wrap; }
-        nav button {
-            background: transparent; border: 1px solid transparent; color: var(--text-muted);
-            padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 600;
-            cursor: pointer; transition: 0.2s;
-        }
-        nav button:hover { color: var(--accent); background: var(--bg-hover); }
-        nav button.active { color: #000; background: var(--accent); }
-
-        .header-right { display: flex; align-items: center; gap: 10px; }
-        .btn-discord {
-            background: var(--accent); color: #000; padding: 8px 16px;
-            border-radius: 6px; font-weight: 700; font-size: 14px; transition: 0.2s; display: inline-block;
-        }
-        .btn-discord:hover { opacity: 0.85; }
-        .btn-auth {
-            background: #1f1f26; color: #fff; border: 1px solid var(--border);
-            padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s;
-        }
-        .btn-auth:hover { border-color: #555; background: #282832; }
-
-        /* Форумные титулы RMRP */
-        .rmrp-banner {
-            display: inline-block; padding: 3px 10px; border-radius: 4px;
-            font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px;
-            margin-bottom: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.4);
-        }
-        .banner-leader { background: linear-gradient(90deg, #dc2626, #991b1b); color: #fff; border: 1px solid #f87171; }
-        .banner-dep { background: linear-gradient(90deg, #d97706, #92400e); color: #fff; border: 1px solid #fbbf24; }
-        .banner-crime { background: linear-gradient(90deg, #7c3aed, #4c1d95); color: #fff; border: 1px solid #a78bfa; }
-        .banner-recruit { background: linear-gradient(90deg, #059669, #065f46); color: #fff; border: 1px solid #34d399; }
-        .banner-disc { background: linear-gradient(90deg, #2563eb, #1e40af); color: #fff; border: 1px solid #60a5fa; }
-        .banner-supply { background: linear-gradient(90deg, #4b5563, #1f2937); color: #fff; border: 1px solid #9ca3af; }
-        .banner-vacant { background: #22222a; color: #888896; border: 1px solid #353542; }
-
-        /* Контейнер и вкладки */
-        .container { max-width: 1150px; width: 100%; margin: 0 auto; padding: 30px 20px; flex: 1; }
-        .page-section { display: none; animation: fadeIn 0.2s ease; }
-        .page-section.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* Баннер на главной */
-        .hero-banner {
-            background: linear-gradient(135deg, #191920 0%, #0e0e12 100%);
-            border: 1px solid var(--border); border-radius: 14px;
-            padding: 40px; margin-bottom: 22px;
-        }
-        .badge {
-            display: inline-block; background: #272730; color: #fff;
-            padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 12px;
-        }
-        .hero-banner h1 { font-size: 36px; margin-bottom: 10px; letter-spacing: 1px; }
-        .hero-banner p { color: var(--text-muted); max-width: 650px; margin-bottom: 22px; font-size: 16px; }
-
-        /* Плашка набора */
-        .recruit-bar {
-            background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid var(--green);
-            padding: 16px 22px; border-radius: 10px; margin-bottom: 28px;
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;
-        }
-        .recruit-bar.closed { border-left-color: var(--red); }
-        .recruit-status { display: flex; align-items: center; gap: 12px; font-weight: 600; }
-        .dot { width: 10px; height: 10px; background: var(--green); border-radius: 50%; box-shadow: 0 0 10px var(--green); }
-        .recruit-bar.closed .dot { background: var(--red); box-shadow: 0 0 10px var(--red); }
-
-        h2.section-title { font-size: 24px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
-
-        /* Карточки */
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-        .card {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: 12px; padding: 22px; transition: 0.2s;
-        }
-        .card:hover { background: var(--bg-hover); border-color: #3f3f4e; }
-        .card h3 { font-size: 19px; margin-bottom: 6px; }
-        .card p { font-size: 14px; color: var(--text-muted); }
-        .static-id { display: inline-block; margin-top: 12px; font-size: 13px; background: #222229; padding: 3px 10px; border-radius: 5px; border: 1px solid #32323d; }
-
-        /* Новости */
-        .news-item {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: 10px; padding: 20px; margin-bottom: 14px; position: relative;
-        }
-        .news-date { font-size: 12px; color: var(--text-muted); margin-bottom: 5px; }
-
-        /* Модальное окно и Админка */
-        .modal {
-            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
-            z-index: 200; align-items: center; justify-content: center; padding: 20px;
-        }
-        .modal.open { display: flex; }
-        .modal-box {
-            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
-            padding: 28px; width: 100%; max-width: 420px;
-        }
-        .form-group { margin-bottom: 14px; }
-        .form-group label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 5px; }
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%; padding: 10px 12px; background: #0e0e12; border: 1px solid var(--border);
-            border-radius: 6px; color: #fff; font-size: 14px;
-        }
-        .btn-action {
-            background: #fff; color: #000; border: none; padding: 10px 16px;
-            border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 14px;
-        }
-        .btn-danger { background: #dc2626; color: #fff; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-size: 12px; }
-        .admin-panel-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-bottom: 20px; }
-
-        footer {
-            border-top: 1px solid var(--border); text-align: center;
-            padding: 22px; color: var(--text-muted); font-size: 14px; margin-top: auto;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МОНОЛИТ | RMRP</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+body{background:#0b0b0e;color:#f4f4f6;display:flex;flex-direction:column;min-height:100vh}
+a{color:inherit;text-decoration:none}
+header{background:#111116;border-bottom:1px solid #262630;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:99}
+.logo{font-size:20px;font-weight:800;letter-spacing:2px;cursor:pointer}
+.logo span{background:#fff;color:#000;padding:2px 7px;border-radius:4px;font-size:12px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:none;border:none;color:#9898a6;padding:7px 13px;border-radius:7px;font-size:14px;font-weight:600;cursor:pointer}
+nav button:hover{color:#fff;background:#1d1d24}
+nav button.active{background:#fff;color:#000}
+.btn{background:#fff;color:#000;border:none;padding:8px 15px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;display:inline-block}
+.btn-dark{background:#1e1e26;color:#fff;border:1px solid #2e2e38}
+.btn-red{background:#dc2626;color:#fff;padding:5px 10px;font-size:12px}
+.tag{display:inline-block;padding:3px 9px;border-radius:4px;font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:8px}
+.t-red{background:#b91c1c;color:#fff;border:1px solid #f87171}
+.t-org{background:#b45309;color:#fff;border:1px solid #fbbf24}
+.t-pur{background:#6d28d9;color:#fff;border:1px solid #a78bfa}
+.t-grn{background:#047857;color:#fff;border:1px solid #34d399}
+.t-blu{background:#1d4ed8;color:#fff;border:1px solid #60a5fa}
+.t-gry{background:#374151;color:#fff;border:1px solid #9ca3af}
+.t-vac{background:#202028;color:#888;border:1px solid #333}
+.wrap{max-width:1100px;width:100%;margin:0 auto;padding:28px 20px;flex:1}
+.tab{display:none}.tab.active{display:block}
+.hero{background:linear-gradient(135deg,#181820,#0e0e12);border:1px solid #262630;border-radius:12px;padding:36px;margin-bottom:20px}
+.hero h1{font-size:34px;margin:10px 0}
+.hero p{color:#9898a6;max-width:600px;margin-bottom:20px}
+.rec{background:#141418;border:1px solid #262630;border-left:4px solid #22c55e;padding:15px 20px;border-radius:9px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-weight:600}
+.rec.off{border-left-color:#ef4444}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:#141418;border:1px solid #262630;border-radius:10px;padding:20px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{font-size:14px;color:#9898a6}
+.sid{display:inline-block;margin-top:10px;font-size:12px;background:#202028;padding:3px 9px;border-radius:4px}
+.news{background:#141418;border:1px solid #262630;border-radius:9px;padding:18px;margin-bottom:12px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;align-items:center;justify-content:center;padding:15px}
+.modal.open{display:flex}
+.box{background:#141418;border:1px solid #262630;border-radius:10px;padding:24px;width:100%;max-width:400px}
+input,select,textarea{width:100%;padding:9px;background:#0b0b0e;border:1px solid #262630;border-radius:6px;color:#fff;margin:5px 0 12px;font-size:14px}
+footer{border-top:1px solid #262630;text-align:center;padding:20px;color:#9898a6;font-size:13px;margin-top:auto}
+</style>
 </head>
 <body>
 
 <header>
-    <div class="logo" onclick="openPage('home')">𝑴𝑶𝑵𝑶𝑳𝑰𝑻 <span>RMRP</span></div>
-    <nav id="main-nav">
-        <button class="nav-btn active" onclick="openPage('home', this)">Главная</button>
-        <button class="nav-btn" onclick="openPage('leaders', this)">Руководство</button>
-        <button class="nav-btn" onclick="openPage('departments', this)">Отделы</button>
-        <button class="nav-btn" onclick="openPage('news', this)">Новости</button>
-        <button class="nav-btn" onclick="openPage('rules', this)">Правила</button>
-        <button class="nav-btn" id="nav-admin-btn" style="display:none; color:#fbbf24;" onclick="openPage('admin', this)">⚙️ Админка</button>
-    </nav>
-    <div class="header-right">
-        <div id="user-badge" style="display:none; font-size:13px; align-items:center; gap:8px;"></div>
-        <button class="btn-auth" id="auth-btn" onclick="openAuthModal()">👤 Войти</button>
-        <a href="https://discord.gg" target="_blank" class="btn-discord">Discord</a>
-    </div>
+  <div class="logo" onclick="go('home')">𝑴𝑶𝑵𝑶𝑳𝑰𝑻 <span>RMRP</span></div>
+  <nav id="nav">
+    <button class="active" onclick="go('home',this)">Главная</button>
+    <button onclick="go('lead',this)">Руководство</button>
+    <button onclick="go('dept',this)">Отделы</button>
+    <button onclick="go('news',this)">Новости</button>
+    <button onclick="go('rule',this)">Правила</button>
+    <button id="admBtn" style="display:none;color:#fbbf24" onclick="go('adm',this)">⚙️ Админка</button>
+  </nav>
+  <div style="display:flex;align-items:center;gap:8px">
+    <span id="uBadge" style="font-size:13px"></span>
+    <button class="btn btn-dark" id="authBtn" onclick="openM()">👤 Войти</button>
+    <a href="https://discord.gg" target="_blank" class="btn">Discord</a>
+  </div>
 </header>
 
-<div class="container">
+<div class="wrap">
+  <div id="t-home" class="tab active">
+    <div class="hero">
+      <span class="tag t-gry">СЕРВЕР КУТУЗОВСКИЙ</span>
+      <h1>СЕМЬЯ МОНОЛИТ</h1>
+      <p>Свои ребята и девчонки без духоты и казёнщины. Катаем трассу, держим серо-бело-чёрный стиль и двигаемся единым составом.</p>
+      <a href="https://discord.gg" target="_blank" class="btn">Подать заявку в состав</a>
+    </div>
+    <div id="recBar" class="rec">
+      <span id="recTxt">🟢 НАБОР ОТКРЫТ — ждём в войсе с 17:00 до 21:00 (МСК) или по заявке в Discord</span>
+      <span style="color:#9898a6;font-size:13px">Фамилия: Монолитов / Монолитова</span>
+    </div>
+    <div class="grid">
+      <div class="card" style="cursor:pointer" onclick="go('lead',nav.children[1])"><span class="tag t-red">СОСТАВ</span><h3>👑 Руководство →</h3><p>Лидер и заместители с форумными титулами.</p></div>
+      <div class="card" style="cursor:pointer" onclick="go('dept',nav.children[2])"><span class="tag t-pur">СТРУКТУРА</span><h3>⚡ Отделы →</h3><p>Crime, RECRUIT, Discipline и SUPPLY.</p></div>
+      <div class="card" style="cursor:pointer" onclick="go('news',nav.children[3])"><span class="tag t-blu">ИНФО</span><h3>📢 Новости →</h3><p>Свежие события и назначения семьи.</p></div>
+    </div>
+  </div>
 
-    <!-- ГЛАВНАЯ -->
-    <div id="page-home" class="page-section active">
-        <div class="hero-banner">
-            <span class="badge">СЕРВЕР КУТУЗОВСКИЙ</span>
-            <h1>СЕМЬЯ МОНОЛИТ</h1>
-            <p>Свои ребята и девчонки без духоты и казёнщины. Катаем трассу, держим серо-бело-чёрный стиль и двигаемся единым составом.</p>
-            <a href="https://discord.gg" target="_blank" class="btn-discord">Подать заявку в состав</a>
-        </div>
+  <div id="t-lead" class="tab"><h2 style="margin-bottom:18px">👑 Руководство семьи</h2><div class="grid" id="leadGrid"></div></div>
+  <div id="t-dept" class="tab"><h2 style="margin-bottom:18px">⚡ Отделы и начальство</h2><div class="grid" id="deptGrid"></div></div>
+  <div id="t-news" class="tab"><h2 style="margin-bottom:18px">📢 Новости семьи</h2><div id="newsList"></div></div>
 
-        <div id="recruit-bar" class="recruit-bar">
-            <div class="recruit-status">
-                <div class="dot"></div>
-Используйте код с осторожностью.
-НАБОР В СЕМЬЮ ОТКРЫТ — ждём в войсе ежедневно с 17:00 до 21:00 (МСК) или по заявке в Discord
+  <div id="t-rule" class="tab">
+    <h2 style="margin-bottom:18px">📜 Правила и стиль</h2>
+    <div class="grid">
+      <div class="card"><span class="tag t-gry">ДРЕСС-КОД</span><h3>👕 Серо-бело-чёрный стиль</h3><p>На сходках и выездах держим спокойный уличный стиль: серый, белый или чёрный верх и низ, обувь любая.</p></div>
+      <div class="card"><span class="tag t-grn">СВОИ</span><h3>🤝 Своих не топим</h3><p>Без оскорблений внутри состава, слива переписок и жалоб на своих. Любые споры решаем в Discord.</p></div>
+      <div class="card"><span class="tag t-blu">ПОРЯДОК</span><h3>🎙️ Рация и чаты по делу</h3><p>Не спамим в чаты, не перебиваем в войсе на общих сборах и уважаем ребят и девчонок в составе.</p></div>
+    </div>
+  </div>
 
-Фамилия: Монолитов / Монолитова
-СОСТАВ
-👑 Руководство →
-Лидер и заместители семьи с форумными титулами и статиками.
-СТРУКТУРА
-⚡ Отделы →
-Crime, RECRUIT, Discipline и SUPPLY — задачи и главы.
-ИНФО
-📢 Новости →
-Свежие события, назначения и сборы семьи МОНОЛИТ.
-👑 Руководство семьи
+  <div id="t-adm" class="tab">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px">
+      <h2>⚙️ Админка МОНОЛИТ</h2>
+      <button class="btn" onclick="dlHTML()">💾 Скачать обновлённый index.html</button>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>1. Статус набора</h3>
+        <select id="aRecSt"><option value="1">🟢 Набор ОТКРЫТ</option><option value="0">🔴 Набор ЗАКРЫТ</option></select>
+        <input id="aRecTx">
+        <button class="btn" onclick="sRec()">Сохранить</button>
+      </div>
+      <div class="card">
+        <h3>2. Руководство</h3>
+        <select id="aLeadI" onchange="lLead()"><option value="0">Leader</option><option value="1">Dep. Leader №1</option><option value="2">Dep. Leader №2</option></select>
+        <input id="aLeadN" placeholder="Ник"><input id="aLeadId" placeholder="ID / Подпись">
+        <button class="btn" onclick="sLead()">Обновить</button>
+      </div>
+      <div class="card">
+        <h3>3. Главы отделов</h3>
+        <select id="aDeptI" onchange="lDept()"><option value="0">Crime</option><option value="1">RECRUIT</option><option value="2">Discipline</option><option value="3">SUPPLY</option></select>
+        <input id="aDeptH" placeholder="Ник главы или Вакантно">
+        <button class="btn" onclick="sDept()">Сохранить</button>
+      </div>
+      <div class="card">
+        <h3>4. Добавить новость</h3>
+        <input id="aNewsT" placeholder="Заголовок"><textarea id="aNewsB" rows="2" placeholder="Текст новости"></textarea>
+        <button class="btn" onclick="addN()">Опубликовать</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>5. Аккаунты и титулы RMRP</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:8px">
+        <input id="acL" placeholder="Логин"><input id="acP" placeholder="Пароль"><input id="acT" placeholder="Титул (напр. DEP. LEADER)">
+        <select id="acC"><option value="t-red">Красный (Leader)</option><option value="t-org">Оранжевый (Dep)</option><option value="t-pur">Фиолетовый (Crime)</option><option value="t-grn">Зелёный (Recruit)</option><option value="t-blu">Синий (Discipline)</option><option value="t-gry">Серый (Supply)</option></select>
+      </div>
+      <button class="btn" onclick="addAc()">+ Выдать админку</button>
+      <div id="acList" style="margin-top:14px"></div>
+    </div>
+  </div>
+</div>
 
-⚡ Отделы и начальство
+<div class="modal" id="authM">
+  <div class="box">
+    <h3 style="margin-bottom:12px">Вход в аккаунт МОНОЛИТ</h3>
+    <input id="inL" placeholder="Логин"><input id="inP" type="password" placeholder="Пароль">
+    <p id="err" style="color:#ef4444;font-size:13px;display:none;margin-bottom:8px">Неверный логин или пароль</p>
+    <button class="btn" onclick="login()">Войти</button>
+    <button class="btn btn-dark" onclick="closeM()">Отмена</button>
+  </div>
+</div>
 
-📢 Новости семьи
+<footer>© 2026 Семья МОНОЛИТ | RMRP Кутузовский • <a href="https://discord.gg" target="_blank" style="text-decoration:underline">Discord</a></footer>
 
-📜 Правила и стиль
+{"recOn":true,"recTx":"🟢 НАБОР ОТКРЫТ — ждём в войсе с 17:00 до 21:00 (МСК) или по заявке в Discord","lead":[{"t":"LEADER","c":"t-red","n":"Сергей Монолит / Тимонов","d":"Основатель и глава семьи.","id":"ID: 665-450"},{"t":"DEP. LEADER №1","c":"t-org","n":"Дима Крахмолев","d":"Первый заместитель лидера.","id":"ID: 542-417"},{"t":"DEP. LEADER №2","c":"t-org","n":"Иван Осипов / Пузо Батыраев","d":"Второй заместитель лидера.","id":"Заместитель лидера"}],"dept":[{"t":"HEAD OF CRIME","c":"t-pur","n":"🔫 Crime","d":"Крайм-активности и защита интересов семьи.","h":"Артем Потихонько"},{"t":"ОТДЕЛ КАДРОВ","c":"t-grn","n":"🤝 RECRUIT","d":"Набор и проверка заявок новичков.","h":"Вакантно"},{"t":"ПОРЯДОК","c":"t-blu","n":"⚖️ Discipline","d":"Контроль дисциплины и разбор споров.","h":"Вакантно"},{"t":"ОБЕСПЕЧЕНИЕ","c":"t-gry","n":"📦 SUPPLY","d":"Снабжение состава и подготовка к выездам.","h":"Вакантно"}],"news":[{"d":"25.12.2026","t":"Укомплектовано руководство и отдел Crime","b":"Назначен 2-й зам Иван Осипов / Пузо Батыраев и нач. Crime Артем Потихонько."},{"d":"25.12.2026","t":"Переход на Кутузовский и смена названия на МОНОЛИТ","b":"Перешли с Goodly на МОНОЛИТ, обновили ранги и 4 отдела."}],"acc":[{"l":"Сергей Монолит","p":"monolit2026","t":"LEADER • ОСНОВАТЕЛЬ","c":"t-red","o":1}]}
 
-
-ДРЕСС-КОД
-👕 Серо-бело-чёрный стиль
-На сходках и выездах держим спокойный уличный стиль: серый, белый или чёрный верх и низ, обувь любая.
-СВОИ
-🤝 Своих не топим
-Без оскорблений внутри состава, слива переписок и жалоб на своих. Любые споры спокойно решаем в Discord.
-ПОРЯДОК
-🎙️ Рация и чаты по делу
-Не спамим в чаты, не перебиваем в войсе на общих сборах и уважаем ребят и девчонок в составе.
-⚙️ Панель управления МОНОЛИТ
-💾 Скачать обновлённый index.html
-1. Статус набора
-
-
-🟢 Набор ОТКРЫТ
-🔴 Набор ЗАКРЫТ
-
-
-
-
-
-Сохранить статус набора
-2. Изменить руководство
-Должность
-[11] Leader
-[10] Dep. Leader №1
-[10] Dep. Leader №2
-
-
-Ник / Имя
-Статик / Подпись
-Обновить карточку
-3. Назначить главу отдела
-Отдел
-Crime
-RECRUIT
-Discipline
-SUPPLY
-
-
-Ник главы (или «Вакантно»)
-Сохранить главу
-4. Добавить новость
-
-
-Опубликовать
-
-5. Аккаунты и права админов (Титулы RMRP)
-
-
-
-
-
-
-Красный (Leader)
-Оранжевый (Dep. Leader)
-Фиолетовый (Crime)
-Зелёный (Recruit)
-Синий (Discipline)
-Серый (Supply)
-
-
-
-+ Выдать доступ админа
-
-
-Вход в аккаунт МОНОЛИТ
-Логин
-Пароль
-Неверный логин или пароль
-
-Войти
-Отмена
-
-
-© 2026 Семья МОНОЛИТ | RMRP Кутузовский • Discord-сервер
-{
-"recruitOpen": true,
-"recruitText": "НАБОР В СЕМЬЮ ОТКРЫТ — ждём в войсе ежедневно с 17:00 до 21:00 (МСК) или по заявке в Discord",
-"leaders": [
-{ "banner": "LEADER", "bannerClass": "banner-leader", "name": "Сергей Монолит / Тимонов", "desc": "Основатель и глава семьи. Общее управление, развитие и главные решения.", "id": "ID: 665-450" },
-{ "banner": "DEP. LEADER №1", "bannerClass": "banner-dep", "name": "Дима Крахмолев", "desc": "Первый заместитель лидера. Контроль состава, обзвоны и организация движа.", "id": "ID: 542-417" },
-{ "banner": "DEP. LEADER №2", "bannerClass": "banner-dep", "name": "Иван Осипов / Пузо Батыраев", "desc": "Второй заместитель лидера. Набор новичков, дисциплина и помощь по отделам.", "id": "Заместитель лидера" }
-],
-"departments": [
-{ "banner": "HEAD OF CRIME", "bannerClass": "banner-crime", "title": "🔫 Crime", "desc": "Крайм-активности, совместные выезды на движ и защита интересов семьи.", "head": "Артем Потихонько" },
-{ "banner": "ОТДЕЛ КАДРОВ", "bannerClass": "banner-recruit", "title": "🤝 RECRUIT", "desc": "Набор новых ребят и девчонок, проверка заявок и помощь новичкам на старте.", "head": "Вакантно" },
-{ "banner": "ПОРЯДОК", "bannerClass": "banner-disc", "title": "⚖️ Discipline", "desc": "Контроль дисциплины, соблюдение правил и разбор спорных ситуаций.", "head": "Вакантно" },
-{ "banner": "ОБЕСПЕЧЕНИЕ", "bannerClass": "banner-supply", "title": "📦 SUPPLY", "desc": "Снабжение состава, транспорт, помощь с ресурсами и подготовка к выездам.", "head": "Вакантно" }
-],
-"news": [
-{ "date": "25.12.2026", "title": "Укомплектовано руководство и отдел Crime", "text": "На пост второго заместителя назначен Иван Осипов / Пузо Батыраев, а главой отдела Crime стал Артем Потихонько. Открыт набор на начальников RECRUIT, Discipline и SUPPLY." },
-{ "date": "25.12.2026", "title": "Переход на сервер Кутузовский и смена названия на МОНОЛИТ", "text": "Официально перешли с Goodly на название МОНОЛИТ. Обновили сетку рангов (1–11) и пересобрали 4 основных отдела." }
-],
-"accounts": [
-{ "login": "Сергей Монолит", "pass": "monolit2026", "title": "LEADER • ОСНОВАТЕЛЬ", "color": "banner-leader", "owner": true }
-]
+let S=JSON.parse(localStorage.getItem('m_db'))||JSON.parse(db.textContent),U=JSON.parse(sessionStorage.getItem('m_u'));
+const save=()=>{localStorage.setItem('m_db',JSON.stringify(S));draw()};
+function go(id,b){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById('t-'+id).classList.add('active');document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));(b||nav.children[0]).classList.add('active')}
+function draw(){
+recBar.className='rec'+(S.recOn?'':' off');recTxt.textContent=S.recTx;
+leadGrid.innerHTML=S.lead.map(x=><div class="card"><span class="tag ${x.c}">${x.t}</span><h3>${x.n}</h3><p>${x.d}</p><span class="sid">${x.id}</span></div>).join('');
+deptGrid.innerHTML=S.dept.map(x=>{let v=x.h.toLowerCase()=='вакантно';return<div class="card"><span class="tag ${v?'t-vac':x.c}">${v?'ВАКАНТНО':x.t}</span><h3>${x.n}</h3><p>${x.d}</p><span class="sid">Нач. отдела: ${x.h}</span></div>}).join('');
+newsList.innerHTML=S.news.map((x,i)=><div class="news"><small style="color:#9898a6">${x.d}</small><h3>${x.t}</h3><p style="color:#9898a6;margin-top:4px">${x.b}</p>${U?Удалить:''}</div>).join('');
+if(U){uBadge.innerHTML=<span class="tag ${U.c}" style="margin:0">${U.t}</span> <b>${U.l}</b>;authBtn.textContent='Выйти';authBtn.onclick=logout;admBtn.style.display='inline-block';drawAdm()}
+else{uBadge.innerHTML='';authBtn.textContent='👤 Войти';authBtn.onclick=openM;admBtn.style.display='none'}
 }
-let state = JSON.parse(localStorage.getItem('monolit_portal_v1')) || JSON.parse(document.getElementById('site-data').textContent);
-let currentUser = JSON.parse(sessionStorage.getItem('monolit_user')) || null;
-function saveState() {
-localStorage.setItem('monolit_portal_v1', JSON.stringify(state));
-renderAll();
-}
-function openPage(pageName, btn) {
-document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-document.getElementById('page-' + pageName).classList.add('active');
-document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-if (btn) btn.classList.add('active');
-else document.querySelectorAll('.nav-btn')[0].classList.add('active');
-window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-function renderAll() {
-// Набор
-const bar = document.getElementById('recruit-bar');
-bar.className = 'recruit-bar' + (state.recruitOpen ? '' : ' closed');
-document.getElementById('recruit-text').textContent = state.recruitText;
-// Руководство
-document.getElementById('leaders-grid').innerHTML = state.leaders.map(l => `
-
-${l.banner}
-${l.name}
-${l.desc}
-${l.id}
-
-`).join('');
-// Отделы
-document.getElementById('departments-grid').innerHTML = state.departments.map(d => {
-const isVacant = d.head.toLowerCase() === 'вакантно';
-const badgeCls = isVacant ? 'banner-vacant' : d.bannerClass;
-const badgeTxt = isVacant ? 'МЕСТО СВОБОДНО' : d.banner;
-return `
-
-${badgeTxt}
-${d.title}
-${d.desc}
-Нач. отдела: ${d.head}
-`;
-}).join('');
-// Новости
-document.getElementById('news-list').innerHTML = state.news.map((n, i) => `
-
-${n.date}
-${n.title}
-${n.text}
-${currentUser ? <button class="btn-danger" style="margin-top:10px;" onclick="deleteNews(${i})">Удалить</button> : ''}
-
-`).join('');
-// Авторизация
-const badge = document.getElementById('user-badge');
-const authBtn = document.getElementById('auth-btn');
-const adminNav = document.getElementById('nav-admin-btn');
-if (currentUser) {
-badge.style.display = 'flex';
-badge.innerHTML = <span class="rmrp-banner ${currentUser.color}" style="margin:0;">${currentUser.title}</span> <b>${currentUser.login}</b>;
-authBtn.textContent = 'Выйти';
-authBtn.onclick = doLogout;
-adminNav.style.display = 'inline-block';
-renderAdminLists();
-} else {
-badge.style.display = 'none';
-authBtn.textContent = '👤 Войти';
-authBtn.onclick = openAuthModal;
-adminNav.style.display = 'none';
-}
-}
-function openAuthModal() { document.getElementById('auth-modal').classList.add('open'); }
-function closeAuthModal() { document.getElementById('auth-modal').classList.remove('open'); document.getElementById('login-error').style.display = 'none'; }
-function doLogin() {
-const l = document.getElementById('login-input').value.trim();
-const p = document.getElementById('pass-input').value.trim();
-const found = state.accounts.find(a => a.login === l && a.pass === p);
-if (found) {
-currentUser = found;
-sessionStorage.setItem('monolit_user', JSON.stringify(found));
-closeAuthModal();
-renderAll();
-openPage('admin', document.getElementById('nav-admin-btn'));
-} else {
-document.getElementById('login-error').style.display = 'block';
-}
-}
-function doLogout() {
-currentUser = null;
-sessionStorage.removeItem('monolit_user');
-renderAll();
-openPage('home');
-}
-function renderAdminLists() {
-document.getElementById('admin-recruit-state').value = state.recruitOpen ? 'open' : 'closed';
-document.getElementById('admin-recruit-msg').value = state.recruitText;
-loadLeaderForm();
-loadDeptForm();
-document.getElementById('accounts-list').innerHTML = state.accounts.map((a, idx) => <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);"> <div><span class="rmrp-banner ${a.color}" style="margin:0 8px 0 0;">${a.title}</span> <b>${a.login}</b> <span style="color:var(--text-muted); font-size:12px;">(пароль: ${a.pass})</span></div> ${!a.owner ?Снять: '<span style="font-size:12px; color:#888;">Основатель</span>'} </div>).join('');
-}
-function saveRecruit() {
-state.recruitOpen = document.getElementById('admin-recruit-state').value === 'open';
-state.recruitText = document.getElementById('admin-recruit-msg').value;
-saveState();
-alert('Статус набора обновлён!');
-}
-function loadLeaderForm() {
-const i = document.getElementById('edit-leader-idx').value;
-document.getElementById('edit-leader-name').value = state.leaders[i].name;
-document.getElementById('edit-leader-id').value = state.leaders[i].id;
-}
-function saveLeader() {
-const i = document.getElementById('edit-leader-idx').value;
-state.leaders[i].name = document.getElementById('edit-leader-name').value;
-state.leaders[i].id = document.getElementById('edit-leader-id').value;
-saveState();
-alert('Карточка руководства обновлена!');
-}
-function loadDeptForm() {
-const i = document.getElementById('edit-dept-idx').value;
-document.getElementById('edit-dept-head').value = state.departments[i].head;
-}
-function saveDept() {
-const i = document.getElementById('edit-dept-idx').value;
-state.departments[i].head = document.getElementById('edit-dept-head').value;
-saveState();
-alert('Глава отдела обновлён!');
-}
-function addNews() {
-const title = document.getElementById('new-news-title').value.trim();
-const text = document.getElementById('new-news-text').value.trim();
-if (!title || !text) return;
-const d = new Date().toLocaleDateString('ru-RU');
-state.news.unshift({ date: d, title, text });
-document.getElementById('new-news-title').value = '';
-document.getElementById('new-news-text').value = '';
-saveState();
-alert('Новость опубликована!');
-}
-function deleteNews(idx) {
-state.news.splice(idx, 1);
-saveState();
-}
-function addAccount() {
-const login = document.getElementById('acc-login').value.trim();
-const pass = document.getElementById('acc-pass').value.trim();
-const title = document.getElementById('acc-title').value.trim() || 'ADMIN';
-const color = document.getElementById('acc-color').value;
-if (!login || !pass) return;
-state.accounts.push({ login, pass, title, color, owner: false });
-document.getElementById('acc-login').value = '';
-document.getElementById('acc-pass').value = '';
-document.getElementById('acc-title').value = '';
-saveState();
-}
-function deleteAccount(idx) {
-state.accounts.splice(idx, 1);
-saveState();
-}
-function exportSiteHTML() {
-const clone = document.documentElement.cloneNode(true);
-clone.querySelector('#site-data').textContent = '\n' + JSON.stringify(state, null, 2) + '\n';
-const blob = new Blob(['\n' + clone.outerHTML], { type: 'text/html' });
-const a = document.createElement('a');
-a.href = URL.createObjectURL(blob);
-a.download = 'index.html';
-a.click();
-}
-renderAll();
+function openM(){authM.classList.add('open')}function closeM(){authM.classList.remove('open');err.style.display='none'}
+function login(){let f=S.acc.find(x=>x.l===inL.value.trim()&&x.p===inP.value.trim());if(f){U=f;sessionStorage.setItem('m_u',JSON.stringify(f));closeM();draw();go('adm',admBtn)}else err.style.display='block'}
+function logout(){U=null;sessionStorage.removeItem('m_u');draw();go('home')}
+function drawAdm(){aRecSt.value=S.recOn?'1':'0';aRecTx.value=S.recTx;lLead();lDept();acList.innerHTML=S.acc.map((x,i)=><div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #262630"><span><span class="tag ${x.c}" style="margin:0 6px 0 0">${x.t}</span><b>${x.l}</b> (${x.p})</span>${x.o?'<small>Основатель</small>':Снять}</div>).join('')}
+function sRec(){S.recOn=aRecSt.value=='1';S.recTx=aRecTx.value;save()}
+function lLead(){let x=S.lead[aLeadI.value];aLeadN.value=x.n;aLeadId.value=x.id}
+function sLead(){let x=S.lead[aLeadI.value];x.n=aLeadN.value;x.id=aLeadId.value;save()}
+function lDept(){aDeptH.value=S.dept[aDeptI.value].h}
+function sDept(){S.dept[aDeptI.value].h=aDeptH.value;save()}
+function addN(){if(!aNewsT.value||!aNewsB.value)return;S.news.unshift({d:new Date().toLocaleDateString('ru-RU'),t:aNewsT.value,b:aNewsB.value});aNewsT.value='';aNewsB.value='';save()}
+function delN(i){S.news.splice(i,1);save()}
+function addAc(){if(!acL.value||!acP.value)return;S.acc.push({l:acL.value.trim(),p:acP.value.trim(),t:acT.value.trim()||'ADMIN',c:acC.value,o:0});acL.value='';acP.value='';acT.value='';save()}
+function delAc(i){S.acc.splice(i,1);save()}
+function dlHTML(){let c=document.documentElement.cloneNode(true);c.querySelector('#db').textContent=JSON.stringify(S);let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+c.outerHTML],{type:'text/html'}));a.download='index.html';a.click()}
+draw();
+</script>
+</body>
+</html>
