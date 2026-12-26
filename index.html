@@ -60,62 +60,73 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:.85rem;border
 </style>
 </head>
 <body>
-<header><div class="nav-wrap"><div class="logo">𝑴𝑶𝑵𝑶𝑳𝑰𝑻</div><nav id="nav-tabs"><button class="tab-btn active" onclick="openTab('home',this)">Главная</button><button class="tab-btn" onclick="openTab('leaders',this)">Руководство</button><button class="tab-btn" onclick="openTab('depts',this)">Отделы</button><button class="tab-btn" onclick="openTab('news',this)">Новости</button><button class="tab-btn" onclick="openTab('rules',this)">Правила</button><button class="tab-btn" id="admin-tab-btn" style="display:none" onclick="openTab('admin',this)">Админка</button></nav><div id="auth-area"><button class="auth-btn" onclick="openModal()">Войти</button></div></div></header>
+<header>
+  <div class="nav-wrap">
+    <div class="logo">𝑴𝑶𝑵𝑶𝑳𝑰𝑻</div>
+    <nav id="nav-tabs">
+      <button class="tab-btn active" onclick="openTab('home',this)">Главная</button>
+      <button class="tab-btn" onclick="openTab('leaders',this)">Руководство</button>
+      <button class="tab-btn" onclick="openTab('depts',this)">Отделы</button>
+      <button class="tab-btn" onclick="openTab('news',this)">Новости</button>
+      <button class="tab-btn" onclick="openTab('rules',this)">Правила</button>
+      <button class="tab-btn" id="admin-tab-btn" style="display:none" onclick="openTab('admin',this)">Админка</button>
+    </nav>
+    <div id="auth-area">
+      <button class="auth-btn" onclick="openModal()">Войти</button>
+    </div>
+  </div>
+</header>
+
 <main>
-<section id="home" class="section active"><div class="banner"><h1>СЕМЬЯ МОНОЛИТ — Сервер Кутузовский</h1><p>Единство, дисциплина и стиль на просторах GTA 5 RMRP</p><div><div class="status-box" id="recruit-status-display"></div></div><div><a href="https://discord.gg/TKFRs57Jf" target="_blank" class="btn-ds">Подать заявку в Discord</a></div></div><div class="note-box"><strong>Важно при вступлении:</strong> при принятии в основной состав семьи обязательна смена фамилии персонажа на <strong>Монолитов</strong> или <strong>Монолитова</strong>.</div></section>
-<section id="leaders" class="section"><h2 style="margin-bottom:16px">Руководство семьи</h2><div class="grid" id="leaders-grid"></div></section>
-<section id="depts" class="section"><h2 style="margin-bottom:16px">Структура отделов</h2><div class="grid" id="depts-grid"></div></section>
-<section id="news" class="section"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><h2>Новости семьи</h2><a href="https://discord.gg/TKFRs57Jf" target="_blank" class="btn-ds" style="padding:8px 14px;font-size:.85rem">Наш Discord</a></div><div id="news-list"></div></section>
-<section id="rules" class="section"><h2 style="margin-bottom:16px">Устав и правила</h2><div class="rule-item"><div class="rule-num">1</div><div><strong>Дресс-код:</strong> на всех официальных сходках, построениях и семейных мероприятиях строго соблюдается серо-бело-чёрный стиль одежды (обувь разрешена любая).</div></div><div class="rule-item"><div class="rule-num">2</div><div><strong>Братство:</strong> своих не топим, не подставляем и не сливаем. Любые внутренние конфликты решаются исключительно через руководство или отдел Discipline.</div></div><div class="rule-item"><div class="rule-num">3</div><div><strong>Связь:</strong> рация и семейные чаты используются строго по делу. Запрещён флуд, спам и неадекватное поведение в эфире.</div></div></section>
-<section id="admin" class="section"><div class="admin-panel">
-<div class="admin-block" style="border-color:#22c55e"><h3>Экспорт для GitHub Pages</h3><p style="color:var(--muted);font-size:.9rem;margin-bottom:12px">Скачайте обновлённый файл и замените им старый index.html в репозитории GitHub.</p><button class="btn-save" onclick="exportHTML()">Скачать обновлённый index.html</button></div>
-<div class="admin-block"><h3>Статус набора</h3><div class="row"><input type="text" id="inp-status" placeholder="Текст статуса набора"><button class="btn" onclick="saveStatus()">Обновить</button></div><div class="row"><button class="auth-btn" onclick="presetStatus('🟢 НАБОР ОТКРЫТ — ждём в войсе с 17:00 до 21:00 (МСК) или по заявке в Discord')">Шаблон: Открыт</button><button class="auth-btn" onclick="presetStatus('🔴 НАБОР ЗАКРЫТ — следите за новостями в Discord')">Шаблон: Закрыт</button></div></div>
-<div class="admin-block"><h3>Редактирование руководства</h3><div id="admin-leaders-list"></div></div>
-<div class="admin-block"><h3>Редактирование отделов</h3><div id="admin-depts-list"></div></div>
-<div class="admin-block"><h3>Управление новостями</h3><div class="row"><input type="text" id="news-title" placeholder="Заголовок новости"><input type="text" id="news-text" placeholder="Текст новости"><button class="btn" onclick="addNews()">Опубликовать</button></div><div id="admin-news-list" style="margin-top:12px"></div></div>
-Используйте код с осторожностью.
-<div class="admin-block"><h3>Аккаунты администраторов</h3><div class="row"><input type="text" id="acc-login" placeholder="Логин"><input type="text" id="acc-pass" placeholder="Пароль"><select id="acc-role"><option value="leader">Leader (Красный)</option><option value="depleader">Dep. Leader (Оранжевый)</option><option value="crime">Crime (Фиолетовый)</option><option value="recruit">Recruit (Зелёный)</option><option value="discipline">Discipline (Синий)</option><option value="supply">Supply (Серый)</option></select><button class="btn" onclick="addAccount()">Создать</button></div><div id="admin-accounts-list" style="margin-top:12px"></div></div>
-</div></section></main>
-<div class="modal" id="login-modal"><div class="modal-box"><h3>Авторизация</h3><input type="text" id="login-user" placeholder="Логин"><input type="password" id="login-pass" placeholder="Пароль"><div id="login-err" style="color:#ff5c5c;font-size:.85rem;display:none">Неверный логин или пароль</div><button class="btn" onclick="doLogin()">Войти</button><button class="auth-btn" onclick="closeModal()">Отмена</button></div></div>
-<footer>𝑴𝑶𝑵𝑶𝑳𝑰𝑻 Family • GTA 5 RMRP (Сервер Кутузовский) • <a href="discord.gg" target="_blank" style="color:var(--text)">Discord</a></footer>
-```text
-<div id="app-data" style="display:none">{"status":"🟢 НАБОР ОТКРЫТ — ждём в войсе с 17:00 до 21:00 (МСК) или по заявке в Discord","leaders":{"0":{"role":"LEADER","badge":"leader","name":"Сергей Монолит / Тимонов","id":"ID: 665-450"},"1":{"role":"DEP. LEADER №1","badge":"depleader","name":"Дима Крахмолев","id":"ID: 542-417"},"2":{"role":"DEP. LEADER №2","badge":"depleader","name":"Иван Осипов / Пузо Батыраев","id":""}},"depts":{"0":{"name":"Crime","badge":"crime","head":"Артем Потихонько","desc":"Силовые операции, перестрелки и криминальная активность."},"1":{"name":"RECRUIT","badge":"recruit","head":"Вакантно","desc":"Набор новичков, проведение собеседований и вводный инструктаж."},"2":{"name":"Discipline","badge":"discipline","head":"Вакантно","desc":"Контроль соблюдения устава, дресс-кода и порядка в строю."},"3":{"name":"SUPPLY","badge":"supply","head":"Вакантно","desc":"Складское обеспечение, патроны, аптечки и транспорт семьи."}},"news":{"0":{"date":"25.12.2026","title":"Открытие официального портала 𝑴𝑶𝑵𝑶𝑳𝑰𝑻","text":"Запущен информационный сайт семьи на сервере Кутузовский. Подать заявку можно через наш Discord."}},"accounts":{"0":{"login":"Сергей Монолит","pass":"monolit2026","role":"leader","roleName":"LEADER"}}}</div>
-<script>
-const ROLE_MAP={leader:"LEADER",depleader:"DEP. LEADER",crime:"CRIME",recruit:"RECRUIT",discipline:"DISCIPLINE",supply:"SUPPLY"};
-let state=JSON.parse(document.getElementById("app-data").textContent);
-let currentUser=null;
-function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
-function saveState(){document.getElementById("app-data").textContent=JSON.stringify(state);renderAll();}
-function openTab(id,btn){document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));document.getElementById(id).classList.add("active");if(btn)btn.classList.add("active");}
-function openModal(){document.getElementById("login-modal").classList.add("open");document.getElementById("login-err").style.display="none";}
-function closeModal(){document.getElementById("login-modal").classList.remove("open");}
-function doLogin(){const u=document.getElementById("login-user").value.trim(),p=document.getElementById("login-pass").value.trim(),acc=Object.values(state.accounts).find(a=>a.login===u&&a.pass===p);if(!acc){document.getElementById("login-err").style.display="block";return;}currentUser=acc;closeModal();renderAuth();openTab("admin",document.getElementById("admin-tab-btn"));}
-function logout(){currentUser=null;renderAuth();openTab("home",document.querySelector(".tab-btn"));}
-function renderAuth(){const area=document.getElementById("auth-area"),ab=document.getElementById("admin-tab-btn");area.innerHTML="";if(currentUser){ab.style.display="inline-block";const b=el("span","badge b-"+currentUser.role,currentUser.roleName);b.style.marginRight="8px";const n=el("span","",currentUser.login);n.style.fontSize=".9rem";n.style.marginRight="10px";const out=el("button","auth-btn","Выйти");out.onclick=logout;area.append(b,n,out);}else{ab.style.display="none";const btn=el("button","auth-btn","Войти");btn.onclick=openModal;area.append(btn);}}
-function renderAll(){
-document.getElementById("recruit-status-display").textContent=state.status;
-document.getElementById("inp-status").value=state.status;
-const lg=document.getElementById("leaders-grid");lg.innerHTML="";
-Object.values(state.leaders).forEach(l=>{const c=el("div","card");c.append(el("span","badge b-"+l.badge,l.role),el("h3","",l.name));if(l.id)c.append(el("div","meta",l.id));lg.append(c);});
-const dg=document.getElementById("depts-grid");dg.innerHTML="";
-Object.values(state.depts).forEach(d=>{const c=el("div","card");c.append(el("span","badge b-"+d.badge,d.name),el("h3","","Нач. отдела: "+d.head),el("div","meta",d.desc));dg.append(c);});
-const nl=document.getElementById("news-list");nl.innerHTML="";const nk=Object.keys(state.news);
-if(!nk.length){const em=el("p","","Новостей пока нет.");em.style.color="var(--muted)";nl.append(em);}else{nk.forEach(k=>{const n=state.news<k>,it=el("div","news-item"),h=el("h3","",n.title);h.style.marginBottom="6px";const p=el("p","",n.text);p.style.color="var(--muted)";it.append(el("div","news-date",n.date),h,p);nl.append(it);});}
-const all=document.getElementById("admin-leaders-list");all.innerHTML="";
-Object.keys(state.leaders).forEach(k=>{const l=state.leaders<k>,r=el("div","row"),i1=el("input");i1.value=l.role;i1.style.maxWidth="170px";i1.onchange=()=>{l.role=i1.value;saveState();};const i2=el("input");i2.value=l.name;i2.onchange=()=>{l.name=i2.value;saveState();};const i3=el("input");i3.value=l.id;i3.placeholder="ID";i3.style.maxWidth="150px";i3.onchange=()=>{l.id=i3.value;saveState();};r.append(i1,i2,i3);all.append(r);});
-const adl=document.getElementById("admin-depts-list");adl.innerHTML="";
-Object.keys(state.depts).forEach(k=>{const d=state.depts<k>,r=el("div","row"),i1=el("input");i1.value=d.name;i1.disabled=true;i1.style.maxWidth="130px";i1.style.opacity=".7";const i2=el("input");i2.value=d.head;i2.onchange=()=>{d.head=i2.value;saveState();};const i3=el("input");i3.value=d.desc;i3.onchange=()=>{d.desc=i3.value;saveState();};r.append(i1,i2,i3);adl.append(r);});
-const anl=document.getElementById("admin-news-list");anl.innerHTML="";
-nk.forEach(k=>{const n=state.news<k>,r=el("div","list-row"),sp=el("span","",n.date+" — "+n.title);sp.style.flex="1";const del=el("button","btn-del","Удалить");del.onclick=()=>{delete state.news<k>;saveState();};r.append(sp,del);anl.append(r);});
-const aal=document.getElementById("admin-accounts-list");aal.innerHTML="";
-Object.keys(state.accounts).forEach(k=>{const a=state.accounts<k>,r=el("div","list-row"),b=el("span","badge b-"+a.role,a.roleName),sp=el("span","",a.login+" (пароль: "+a.pass+")");sp.style.flex="1";r.append(b,sp);if(k!=="0"){const del=el("button","btn-del","Удалить");del.onclick=()=>{delete state.accounts<k>;saveState();};r.append(del);}else{const f=el("span","","Основатель");f.style.color="var(--muted)";f.style.fontSize=".8rem";r.append(f);}aal.append(r);});
-}
-function saveStatus(){state.status=document.getElementById("inp-status").value;saveState();}
-function presetStatus(t){state.status=t;saveState();}
-function addNews(){const t=document.getElementById("news-title").value.trim(),x=document.getElementById("news-text").value.trim();if(!t||!x)return;const nx={};nx<String(Date.now())>={date:new Date().toLocaleDateString("ru-RU"),title:t,text:x};Object.assign(nx,state.news);state.news=nx;document.getElementById("news-title").value="";document.getElementById("news-text").value="";saveState();}
-function addAccount(){const l=document.getElementById("acc-login").value.trim(),p=document.getElementById("acc-pass").value.trim(),r=document.getElementById("acc-role").value;if(!l||!p)return;state.accounts<String(Date.now())>={login:l,pass:p,role:r,roleName:ROLE_MAP<r>};document.getElementById("acc-login").value="";document.getElementById("acc-pass").value="";saveState();}
-function exportHTML(){const c=document.documentElement.cloneNode(true);c.querySelector("#app-data").textContent=JSON.stringify(state);c.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));c.querySelector("#home").classList.add("active");c.querySelectorAll(".tab-btn").forEach((b,i)=>{b.classList.toggle("active",i===0);});c.querySelector("#admin-tab-btn").style.display="none";const au=c.querySelector("#auth-area");au.innerHTML="";const bt=document.createElement("button");bt.className="auth-btn";bt.setAttribute("onclick","openModal()");bt.textContent="Войти";au.append(bt);c.querySelector("#login-modal").classList.remove("open");const blob=new Blob(Array.of("<!DOCTYPE html>\n"+c.outerHTML),{type:"text/html;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="index.html";a.click();}
-renderAll();
-</script>
+  <section id="home" class="section active">
+    <div class="banner">
+      <h1>СЕМЬЯ МОНОЛИТ — Сервер Кутузовский</h1>
+      <p>Единство, дисциплина и стиль на просторах GTA 5 RMRP</p>
+      <div><div class="status-box" id="recruit-status-display"></div></div>
+      <div><a href="https://discord.gg" target="_blank" class="btn-ds">Подать заявку в Discord</a></div>
+    </div>
+    <div class="note-box">
+      <strong>Важно при вступлении:</strong> при принятии в основной состав семьи обязательна смена фамилии персонажа на <strong>Монолитов</strong> или <strong>Монолитова</strong>.
+    </div>
+  </section>
+
+  <section id="leaders" class="section">
+    <h2 style="margin-bottom:16px">Руководство семьи</h2>
+    <div class="grid" id="leaders-grid"></div>
+  </section>
+
+  <section id="depts" class="section">
+    <h2 style="margin-bottom:16px">Структура отделов</h2>
+    <div class="grid" id="depts-grid"></div>
+  </section>
+
+  <section id="news" class="section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h2>Новости семьи</h2>
+      <a href="https://discord.gg" target="_blank" class="btn-ds" style="padding:8px 14px;font-size:.85rem">Наш Discord</a>
+    </div>
+    <div id="news-list"></div>
+  </section>
+
+  <section id="rules" class="section">
+    <h2 style="margin-bottom:16px">Устав и правила</h2>
+    <div class="rule-item"><div class="rule-num">1</div><div><strong>Дресс-код:</strong> на всех официальных сходках, построениях и семейных мероприятиях строго соблюдается серо-бело-чёрный стиль одежды (обувь разрешена любая).</div></div>
+    <div class="rule-item"><div class="rule-num">2</div><div><strong>Братство:</strong> своих не топим, не подставляем и не сливаем. Любые внутренние конфликты решаются исключительно через руководство или отдел Discipline.</div></div>
+    <div class="rule-item"><div class="rule-num">3</div><div><strong>Связь:</strong> рация и семейные чаты используются строго по делу. Запрещён флуд, спам и неадекватное поведение в эфире.</div></div>
+  </section>
+
+  <section id="admin" class="section">
+    <div class="admin-panel" id="admin-root"></div>
+  </section>
+</main>
+
+<div class="modal" id="login-modal">
+  <div class="modal-box" id="modal-root"></div>
+</div>
+
+<footer>
+  𝑴𝑶𝑵𝑶𝑳𝑰𝑻 Family • GTA 5 RMRP (Сервер Кутузовский/Рублевка) • <a href="https://discord.gg/3v4F9uuQP" target="_blank" style="color:var(--text)">Discord</a>
+</footer>
+<script src="app.js"></script>
 </body>
 </html>
